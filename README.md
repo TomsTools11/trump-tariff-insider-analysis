@@ -1,10 +1,10 @@
-# Trump's Insider Tariff Trade - Research Analysis
+# One Minute. — Trump Tariff Insider Trade Analysis
 
 An investigative financial analysis examining suspicious cryptocurrency trading patterns around President Trump's October 2025 tariff announcement.
 
 ## 🔍 Overview
 
-This interactive web report investigates a $1.1 billion cryptocurrency short position executed with impossible timing—one minute before Trump announced 100% tariffs on China. The analysis identifies and ranks the top 10 individuals most likely to have executed these trades based on:
+This is a single-page, cinematic scroll-story that investigates a $1.1 billion cryptocurrency short position executed with impossible timing — one minute before Trump announced 100% tariffs on China. The analysis walks through the timeline of the trade, the fallout, and ranks the top 10 individuals most likely to have had the capability and opportunity to execute it, based on:
 
 - Blockchain evidence
 - Cryptocurrency expertise
@@ -12,77 +12,68 @@ This interactive web report investigates a $1.1 billion cryptocurrency short pos
 - Financial capability
 - Trading sophistication
 
-## 🚀 Live Demo
-
-View the live site: [Coming soon after Netlify deployment]
-
 ## 📊 Key Features
 
-- **Professional Report Design**: Newspaper-style layout with executive summary
-- **Interactive Candidate Cards**: Detailed analysis of top 3 suspects
-- **Visual Score Metrics**: Graphical representation of candidate likelihood
-- **Fully Responsive**: Optimized for desktop, tablet, and mobile
-- **Print-Friendly**: Clean formatting for PDF export
+- **Cinematic scroll narrative**: hero, timeline, fallout stats, and pattern sections reveal as you scroll
+- **Animated stat counters** for the headline figures ($180M profit, 1.66M liquidations, $560B erased, 86,000 BTC)
+- **Interactive suspects list**: the top 3 ranked individuals open a full dossier overlay with a confidence-metric breakdown; the remaining 7 are shown for context
+- **Fully responsive**, dark, mobile-first layout
+- **Zero build step** — plain HTML/CSS/JS, no frameworks or bundler required
 
-## 🛠️ Deployment on Netlify
+## 🚀 Deployment on Vercel
 
-### Automatic Deployment (Recommended)
+This is a static site with no build command, so Vercel needs no special configuration — `vercel.json` in this repo just adds security headers and clean URLs.
 
-1. **Sign up/Login to Netlify**: Visit [netlify.com](https://netlify.com)
+### Deploy via GitHub (recommended)
 
-2. **Import from GitHub**:
-   - Click "Add new site" → "Import an existing project"
-   - Select "Deploy with GitHub"
-   - Authorize Netlify to access your GitHub account
-   - Choose this repository: `trump-tariff-insider-analysis`
+1. Push this repository to GitHub (already done if you're reading this from the repo).
+2. Go to [vercel.com/new](https://vercel.com/new) and sign in.
+3. Click **Import Project** and select this GitHub repository.
+4. Vercel will auto-detect it as a static site:
+   - **Framework Preset**: Other
+   - **Build Command**: (leave empty)
+   - **Output Directory**: `.` (repo root)
+5. Click **Deploy**. Vercel will build a preview on every push and a production deployment on every push to `main`.
+6. (Optional) Add a custom domain under **Project Settings → Domains**.
 
-3. **Configure Build Settings**:
-   - **Build command**: Leave empty (static HTML)
-   - **Publish directory**: `/` (root directory)
-   - Click "Deploy site"
+### Deploy via Vercel CLI
 
-4. **Custom Domain (Optional)**:
-   - Go to Site Settings → Domain Management
-   - Add your custom domain
-   - Update DNS records as instructed
-
-### Manual Deployment
-
-Alternatively, you can deploy manually:
-
-1. Download this repository
-2. Go to [app.netlify.com/drop](https://app.netlify.com/drop)
-3. Drag and drop the entire folder
-4. Your site will be live instantly!
+```bash
+npm i -g vercel
+vercel        # preview deployment
+vercel --prod # production deployment
+```
 
 ## 📁 Project Structure
 
 ```
 trump-tariff-insider-analysis/
-├── index.html          # Main website file (complete standalone)
-├── README.md          # This file
-└── netlify.toml       # Netlify configuration (optional)
+├── index.html      # The entire site — markup, styles, and JS (self-contained)
+├── vercel.json     # Vercel headers / routing config (no build needed)
+└── README.md       # This file
 ```
 
 ## 🎨 Customization
 
-The website is fully self-contained in `index.html`. To customize:
+The site is fully self-contained in `index.html`:
 
-1. Edit the HTML content directly
-2. Modify the embedded CSS in the `<style>` section
-3. Update metadata, rankings, or analysis sections as needed
+1. Edit the HTML content directly for copy changes.
+2. The `suspects` array near the top of the `<script>` block drives the ranked list and dossier overlay — edit names, scores, tags, metrics, and detail entries there.
+3. Colors, spacing, and type are controlled by the CSS custom properties at the top of the `<style>` block.
 
 ## 📋 Content Sections
 
-1. **Executive Summary** - Overview of the investigation
-2. **Key Findings** - Critical blockchain and trading evidence
-3. **Top 10 Ranking** - Summary of all candidates
-4. **Detailed Analysis** - In-depth profiles of top 3 candidates:
+1. **Hero** — "One Minute." headline and case summary
+2. **01 — The Setup** — who the trader is and how the position was built
+3. **02 — The Sixty Seconds** — timeline from the final short to the tariff announcement to the payout
+4. **03 — The Fallout** — carnage counters and the traced wallet
+5. **04 — The Field** — ranked list of 10 possible suspects, with dossiers for the top 3:
    - Howard Lutnick (Commerce Secretary)
    - Cameron & Tyler Winklevoss (Bitcoin Billionaires)
    - Barron Trump (DeFi Visionary)
-5. **Methodology** - Research approach and data sources
-6. **Disclaimers** - Legal and ethical considerations
+6. **05 — The Pattern** — two prior suspiciously-timed trades in 2025
+7. **06 — Methodology** — the five research streams behind the analysis
+8. **Close** — the unanswered question and disclaimers
 
 ## ⚠️ Disclaimer
 
@@ -102,6 +93,6 @@ For questions or additional information, please open an issue in this repository
 
 ---
 
-**Built with:** HTML, CSS (No frameworks required)  
-**Deployment:** Netlify  
+**Built with:** HTML, CSS, vanilla JS (no frameworks or build step)
+**Deployment:** Vercel
 **Status:** Active Research

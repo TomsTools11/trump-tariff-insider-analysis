@@ -1,673 +1,500 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Research Analysis: Trump's Insider Tariff Trade</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Georgia', serif;
-            line-height: 1.6;
-            color: #1a1a1a;
-            background: #f5f5f5;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            background: white;
-            box-shadow: 0 0 30px rgba(0,0,0,0.1);
-        }
-
-        .header {
-            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
-            color: white;
-            padding: 60px 50px 50px;
-            border-bottom: 5px solid #4a4a4a;
-        }
-
-        .report-type {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            opacity: 0.9;
-            margin-bottom: 15px;
-            font-family: 'Arial', sans-serif;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-            font-weight: 700;
-            line-height: 1.2;
-        }
-
-        .subtitle {
-            font-size: 1.3rem;
-            opacity: 0.95;
-            font-weight: 300;
-            margin-bottom: 10px;
-        }
-
-        .meta {
-            display: flex;
-            gap: 30px;
-            margin-top: 30px;
-            font-size: 0.9rem;
-            opacity: 0.9;
-            font-family: 'Arial', sans-serif;
-        }
-
-        .meta-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .content {
-            padding: 50px;
-        }
-
-        .executive-summary {
-            background: #f8f8f8;
-            border-left: 4px solid #2c2c2c;
-            padding: 30px;
-            margin-bottom: 40px;
-        }
-
-        .executive-summary h2 {
-            color: #1a1a1a;
-            margin-bottom: 15px;
-            font-size: 1.5rem;
-        }
-
-        .key-findings {
-            background: #e8e8e8;
-            border-left: 4px solid #666;
-            padding: 25px;
-            margin: 30px 0;
-        }
-
-        .key-findings h3 {
-            color: #1a1a1a;
-            margin-bottom: 15px;
-        }
-
-        h2 {
-            color: #1a1a1a;
-            font-size: 1.8rem;
-            margin: 40px 0 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #e0e0e0;
-        }
-
-        h3 {
-            color: #2c2c2c;
-            font-size: 1.4rem;
-            margin: 30px 0 15px;
-        }
-
-        h4 {
-            color: #3a3a3a;
-            font-size: 1.1rem;
-            margin: 20px 0 10px;
-            font-weight: 600;
-        }
-
-        p {
-            margin-bottom: 15px;
-            text-align: justify;
-        }
-
-        .candidate-card {
-            background: white;
-            border: 1px solid #d0d0d0;
-            border-radius: 8px;
-            padding: 25px;
-            margin: 25px 0;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-
-        .candidate-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #e8e8e8;
-        }
-
-        .candidate-name {
-            color: #1a1a1a;
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 5px;
-        }
-
-        .confidence-badge {
-            background: linear-gradient(135deg, #2c2c2c, #1a1a1a);
-            color: white;
-            padding: 8px 20px;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            font-family: 'Arial', sans-serif;
-        }
-
-        .score-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin: 20px 0;
-            padding: 20px;
-            background: #f8f8f8;
-            border-radius: 6px;
-        }
-
-        .score-item {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        .score-label {
-            font-size: 0.85rem;
-            color: #666;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .score-bar {
-            height: 8px;
-            background: #e0e0e0;
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .score-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #2c2c2c, #4a4a4a);
-            border-radius: 4px;
-            transition: width 0.3s ease;
-        }
-
-        .score-value {
-            font-weight: 700;
-            color: #1a1a1a;
-            font-size: 1.1rem;
-        }
-
-        .analysis-section {
-            background: #f8f8f8;
-            padding: 20px;
-            border-radius: 6px;
-            margin: 15px 0;
-        }
-
-        .analysis-section p {
-            margin-bottom: 10px;
-        }
-
-        strong {
-            color: #1a1a1a;
-            font-weight: 600;
-        }
-
-        .warning-box {
-            background: #f0f0f0;
-            border: 1px solid #999;
-            border-radius: 6px;
-            padding: 20px;
-            margin: 30px 0;
-        }
-
-        .warning-box h3 {
-            color: #1a1a1a;
-            margin-top: 0;
-        }
-
-        .methodology {
-            background: #f5f5f5;
-            border-left: 4px solid #4a4a4a;
-            padding: 25px;
-            margin: 30px 0;
-        }
-
-        .methodology h3 {
-            color: #1a1a1a;
-            margin-top: 0;
-        }
-
-        ul {
-            margin: 15px 0 15px 30px;
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
-
-        .footer {
-            background: #2c2c2c;
-            color: white;
-            padding: 30px 50px;
-            margin-top: 50px;
-            font-size: 0.9rem;
-            line-height: 1.8;
-        }
-
-        .footer-section {
-            margin-bottom: 15px;
-        }
-
-        .footer-label {
-            font-weight: 600;
-            color: #cccccc;
-        }
-
-        .ranking-summary {
-            background: white;
-            border: 2px solid #2c2c2c;
-            border-radius: 8px;
-            padding: 25px;
-            margin: 30px 0;
-        }
-
-        .ranking-summary h3 {
-            color: #1a1a1a;
-            margin-top: 0;
-            margin-bottom: 20px;
-        }
-
-        .ranking-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .ranking-list li {
-            padding: 12px 15px;
-            margin: 8px 0;
-            background: #f8f8f8;
-            border-radius: 4px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .ranking-list .rank {
-            font-weight: 700;
-            color: #1a1a1a;
-            font-size: 1.2rem;
-            min-width: 30px;
-        }
-
-        .ranking-list .name {
-            flex: 1;
-            padding: 0 15px;
-            font-weight: 600;
-        }
-
-        .ranking-list .score {
-            color: #4a4a4a;
-            font-weight: 600;
-        }
-
-        @media print {
-            body {
-                background: white;
-                padding: 0;
-            }
-            .container {
-                box-shadow: none;
-            }
-            .candidate-card {
-                page-break-inside: avoid;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .header {
-                padding: 40px 30px;
-            }
-            h1 {
-                font-size: 2rem;
-            }
-            .subtitle {
-                font-size: 1.1rem;
-            }
-            .content {
-                padding: 30px 20px;
-            }
-            .meta {
-                flex-direction: column;
-                gap: 10px;
-            }
-            .score-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Minute. — The $1.1B Trade Before Trump's Tariff Announcement</title>
+<meta name="description" content="Investigative financial analysis: an anonymous trader placed a $1.1 billion crypto short one minute before President Trump announced 100% tariffs on China, then closed it for $160-180 million in profit. Ten people who could have known.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="One Minute. — The $1.1B Trade Before Trump's Tariff Announcement">
+<meta property="og:description" content="An anonymous trader placed the final piece of a $1.1 billion crypto short one minute before Trump announced 100% tariffs on China. Hours later they were up $160-180 million.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --ink:#07080b; --panel:#0e1016; --panel2:#12151d; --line:#1c2130; --line2:#2a3145;
+    --fg:#eef1f6; --fg2:#97a2b6; --fg3:#59647a;
+    --blue:#2e9df1; --blueDeep:#1b6fbf; --glow:rgba(46,157,241,.45);
+    --red:#ff5a5a; --redSoft:rgba(255,90,90,.10); --amber:#f5b942;
+    --ease:cubic-bezier(0.22,1,0.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink); color:var(--fg);
+    font-family:'Lato',-apple-system,BlinkMacSystemFont,sans-serif;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  ::selection{background:var(--blue); color:#fff;}
+  @keyframes cueBounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(8px);opacity:1}}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.15}}
+  @keyframes gridDrift{0%{background-position:0 0}100%{background-position:0 -560px}}
+  [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+  [data-reveal].is-revealed{opacity:1;transform:none;}
+  .suspect-row{cursor:default;}
+  .suspect-row.has-detail{cursor:pointer;}
+  .suspect-row.has-detail:hover{border-color:var(--blue) !important;background:#141a26 !important;}
+  @media (max-width:640px){
+    .suspect-row{flex-wrap:wrap !important;row-gap:14px !important;}
+    .suspect-main{flex:1 1 200px !important;}
+    .suspect-score-wrap{flex:1 1 auto !important;width:auto !important;}
+  }
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div class="report-type">Investigative Financial Analysis</div>
-            <h1>Research Analysis: Trump's Insider Tariff Trade</h1>
-            <div class="subtitle">$180 Million Profit on Trump Tariff Announcement - October 2025</div>
-            <div class="meta">
-                <div class="meta-item">
-                    <span>📅</span>
-                    <span>October 2025</span>
-                </div>
-                <div class="meta-item">
-                    <span>🔍</span>
-                    <span>Blockchain & Financial Analysis</span>
-                </div>
-                <div class="meta-item">
-                    <span>⚖️</span>
-                    <span>Insider Trading Investigation</span>
-                </div>
-            </div>
-        </div>
+<div style="position:relative;">
 
-        <div class="content">
-            <div class="executive-summary">
-                <h2>Executive Summary</h2>
-                <p>An anonymous trader executed a $1.1 billion short position on cryptocurrency markets with impossibly precise timing—placing the final trade exactly one minute before President Trump announced 100% tariffs on China on October 10, 2025. This trader, confirmed to be a Satoshi-era Bitcoin investor who accumulated 86,000 BTC in 2011, generated profits between $160-180 million in a matter of hours.</p>
-                <p><strong>The statistical probability of this timing occurring by chance is effectively zero.</strong></p>
-                <p>This investigation identifies the 10 individuals most likely to have executed or orchestrated these trades based on verified data, blockchain analysis, wealth verification, proximity to Trump, and trading sophistication.</p>
-            </div>
+  <!-- persistent disclaimer ribbon -->
+  <div id="disclaimer-ribbon" style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;min-height:30px;padding:6px 16px;background:rgba(7,8,11,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--fg3);text-transform:uppercase;text-align:center;">
+    <span style="width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber);flex:none;"></span>
+    Allegations unproven &nbsp;&middot;&nbsp; All individuals presumed innocent &nbsp;&middot;&nbsp; Analysis of capability, not guilt
+  </div>
 
-            <div class="key-findings">
-                <h3>Key Findings</h3>
-                <ul>
-                    <li><strong>Blockchain Evidence:</strong> Wallet 0xb317D2BC2D3d2Df5Fa441B5bAE0AB9d8b07283ae traced to Satoshi-era investor with 86,000 BTC accumulated in 2011</li>
-                    <li><strong>Trading Sophistication:</strong> Institutional-grade execution across multiple platforms with professional risk management</li>
-                    <li><strong>Pattern Recognition:</strong> Third instance of suspicious trading around Trump policy announcements in 2025</li>
-                    <li><strong>Market Impact:</strong> 1.66 million retail traders liquidated, crypto markets lost $560 billion in value</li>
-                </ul>
-            </div>
+  <!-- scroll progress -->
+  <div id="progress-wrapper" style="position:fixed;top:30px;left:0;right:0;z-index:50;height:2px;background:transparent;">
+    <div id="scroll-progress" style="height:100%;width:0%;background:linear-gradient(90deg,var(--blueDeep),var(--blue));box-shadow:0 0 12px var(--glow);"></div>
+  </div>
 
-            <div class="ranking-summary">
-                <h3>Top 10 Candidates - Summary Ranking</h3>
-                <ol class="ranking-list">
-                    <li>
-                        <span class="rank">1.</span>
-                        <span class="name">Howard Lutnick - Commerce Secretary</span>
-                        <span class="score">9.5/10</span>
-                    </li>
-                    <li>
-                        <span class="rank">2.</span>
-                        <span class="name">Cameron & Tyler Winklevoss - Bitcoin Billionaires</span>
-                        <span class="score">9.0/10</span>
-                    </li>
-                    <li>
-                        <span class="rank">3.</span>
-                        <span class="name">Barron Trump - DeFi Visionary</span>
-                        <span class="score">8.5/10</span>
-                    </li>
-                    <li>
-                        <span class="rank">4.</span>
-                        <span class="name">Eric Trump - American Bitcoin Co-Founder</span>
-                        <span class="score">8.0/10</span>
-                    </li>
-                    <li>
-                        <span class="rank">5.</span>
-                        <span class="name">Jesse Powell - Kraken Co-Founder</span>
-                        <span class="score">7.5/10</span>
-                    </li>
-                    <li>
-                        <span class="rank">6.</span>
-                        <span class="name">Tim Draper - Early Bitcoin Investor</span>
-                        <span class="score">7.0/10</span>
-                    </li>
-                    <li>
-                        <span class="rank">7.</span>
-                        <span class="name">Donald Trump Jr. - World Liberty Co-Founder</span>
-                        <span class="score">6.5/10</span>
-                    </li>
-                    <li>
-                        <span class="rank">8.</span>
-                        <span class="name">Scott Bessent - Treasury Secretary</span>
-                        <span class="score">6.0/10</span>
-                    </li>
-                    <li>
-                        <span class="rank">9.</span>
-                        <span class="name">Elon Musk - Trump Advisor</span>
-                        <span class="score">5.5/10</span>
-                    </li>
-                    <li>
-                        <span class="rank">10.</span>
-                        <span class="name">Peter Thiel / Thiel Network - JD Vance Mentor</span>
-                        <span class="score">5.0/10</span>
-                    </li>
-                </ol>
-            </div>
+  <!-- ============ HERO ============ -->
+  <section style="position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 24px 80px;overflow:hidden;">
+    <div style="position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.5;animation:gridDrift 20s linear infinite;mask-image:radial-gradient(ellipse 70% 60% at 50% 42%,#000 20%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 42%,#000 20%,transparent 78%);"></div>
+    <div style="position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 62%);filter:blur(30px);opacity:.5;pointer-events:none;"></div>
 
-            <h2>Detailed Analysis: Top 3 Candidates</h2>
-
-            <div class="candidate-card">
-                <div class="candidate-header">
-                    <div>
-                        <div class="candidate-name">1. Howard Lutnick</div>
-                        <div style="color: #666; font-size: 0.95rem;">Commerce Secretary</div>
-                    </div>
-                    <div class="confidence-badge">Confidence: 9.5/10</div>
-                </div>
-
-                <div class="score-grid">
-                    <div class="score-item">
-                        <div class="score-label">Crypto Expertise</div>
-                        <div class="score-bar"><div class="score-fill" style="width: 100%"></div></div>
-                        <div class="score-value">10/10</div>
-                    </div>
-                    <div class="score-item">
-                        <div class="score-label">Trump Proximity</div>
-                        <div class="score-bar"><div class="score-fill" style="width: 100%"></div></div>
-                        <div class="score-value">10/10</div>
-                    </div>
-                    <div class="score-item">
-                        <div class="score-label">Wealth Level</div>
-                        <div class="score-bar"><div class="score-fill" style="width: 100%"></div></div>
-                        <div class="score-value">10/10</div>
-                    </div>
-                    <div class="score-item">
-                        <div class="score-label">Trading Sophistication</div>
-                        <div class="score-bar"><div class="score-fill" style="width: 100%"></div></div>
-                        <div class="score-value">10/10</div>
-                    </div>
-                </div>
-
-                <h4>Cryptocurrency Expertise</h4>
-                <div class="analysis-section">
-                    <p>Lutnick manages Tether's $80 billion in U.S. Treasury reserves through Cantor Fitzgerald and owns approximately 5% stake in Tether (valued at $600 million). He launched a $2 billion Bitcoin lending business in July 2024 and Cantor Fitzgerald holds $1.58 billion in MicroStrategy stakes plus $87 million in Bitcoin ETFs.</p>
-                </div>
-
-                <h4>Trump Administration Role</h4>
-                <div class="analysis-section">
-                    <p>As Commerce Secretary confirmed in February 2025, Lutnick leads Trump's "Tariff and Trade agenda" with direct responsibility for implementing tariff policy. <strong>He would have known the exact timing of the October 10 tariff announcement days or weeks in advance.</strong></p>
-                </div>
-
-                <h4>Financial Capability</h4>
-                <div class="analysis-section">
-                    <p>Net worth: $2-4 billion with 60% ownership stake in Cantor Fitzgerald. Earned $300 million in compensation in a single recent year. More than sufficient capital to execute $1.1 billion leveraged positions.</p>
-                </div>
-
-                <h4>Red Flags</h4>
-                <div class="analysis-section">
-                    <p>Already under Treasury Department investigation for Tether-related sanctions issues (2024). Senator Elizabeth Warren raised ethics concerns about his Tether ties. Massive conflicts of interest between government role and crypto business holdings with no evidence of divestment.</p>
-                </div>
-
-                <p><strong>Conclusion:</strong> Lutnick uniquely combines extreme cryptocurrency expertise, advance tariff knowledge as Commerce Secretary, enormous wealth, Wall Street trading sophistication, and documented willingness to blur ethical lines. His Tether stake alone creates massive incentive to profit from Bitcoin price movements. <strong>Most compelling candidate from administration.</strong></p>
-            </div>
-
-            <div class="candidate-card">
-                <div class="candidate-header">
-                    <div>
-                        <div class="candidate-name">2. Cameron & Tyler Winklevoss</div>
-                        <div style="color: #666; font-size: 0.95rem;">Bitcoin Billionaires, Gemini Founders</div>
-                    </div>
-                    <div class="confidence-badge">Confidence: 9.0/10</div>
-                </div>
-
-                <div class="score-grid">
-                    <div class="score-item">
-                        <div class="score-label">Crypto Expertise</div>
-                        <div class="score-bar"><div class="score-fill" style="width: 100%"></div></div>
-                        <div class="score-value">10/10</div>
-                    </div>
-                    <div class="score-item">
-                        <div class="score-label">Trump Proximity</div>
-                        <div class="score-bar"><div class="score-fill" style="width: 80%"></div></div>
-                        <div class="score-value">8/10</div>
-                    </div>
-                    <div class="score-item">
-                        <div class="score-label">Wealth Level</div>
-                        <div class="score-bar"><div class="score-fill" style="width: 100%"></div></div>
-                        <div class="score-value">10/10</div>
-                    </div>
-                    <div class="score-item">
-                        <div class="score-label">Trading Sophistication</div>
-                        <div class="score-bar"><div class="score-fill" style="width: 100%"></div></div>
-                        <div class="score-value">10/10</div>
-                    </div>
-                </div>
-
-                <h4>Satoshi-Era Investor Profile</h4>
-                <div class="analysis-section">
-                    <p>Purchased approximately 70,000 BTC in 2013 at ~$120-150 per coin (roughly 1% of total Bitcoin supply). Current holdings worth $7+ billion. <strong>This profile matches the blockchain evidence of a Satoshi-era investor with 86,000 BTC accumulated in 2011.</strong></p>
-                </div>
-
-                <h4>Trump Mega-Donor Status</h4>
-                <div class="analysis-section">
-                    <p>Each donated $1+ million in Bitcoin directly to Trump campaign (2024), making them among largest crypto donors. Additional contributions include $21 million (188 BTC) to Digital Freedom Fund PAC (2025), $3.5 million to MAGA Inc, and $500,000 to America PAC. Spoke at Republican National Convention and attended exclusive Trump fundraisers.</p>
-                </div>
-
-                <h4>Institutional Trading Infrastructure</h4>
-                <div class="analysis-section">
-                    <p>Co-founded and operate Gemini, a major centralized cryptocurrency exchange with institutional-grade derivatives trading. As exchange operators, they have capability to execute large trades discretely and full visibility into market positioning.</p>
-                </div>
-
-                <p><strong>Conclusion:</strong> The Winklevoss twins combine Satoshi-era investor status (matching the profile), institutional trading infrastructure through Gemini, massive wealth, and documented Trump mega-donor status providing potential policy access. Their early Bitcoin adoption (2013) and current holdings profile matches the blockchain evidence. <strong>Strongest candidates from crypto industry with verified Trump connections.</strong></p>
-            </div>
-
-            <div class="candidate-card">
-                <div class="candidate-header">
-                    <div>
-                        <div class="candidate-name">3. Barron Trump</div>
-                        <div style="color: #666; font-size: 0.95rem;">Trump's Youngest Son, "DeFi Visionary"</div>
-                    </div>
-                    <div class="confidence-badge">Confidence: 8.5/10</div>
-                </div>
-
-                <div class="score-grid">
-                    <div class="score-item">
-                        <div class="score-label">Crypto Expertise</div>
-                        <div class="score-bar"><div class="score-fill" style="width: 90%"></div></div>
-                        <div class="score-value">9/10</div>
-                    </div>
-                    <div class="score-item">
-                        <div class="score-label">Trump Proximity</div>
-                        <div class="score-bar"><div class="score-fill" style="width: 100%"></div></div>
-                        <div class="score-value">10/10</div>
-                    </div>
-                    <div class="score-item">
-                        <div class="score-label">Wealth Level</div>
-                        <div class="score-bar"><div class="score-fill" style="width: 70%"></div></div>
-                        <div class="score-value">7/10</div>
-                    </div>
-                    <div class="score-item">
-                        <div class="score-label">Trading Sophistication</div>
-                        <div class="score-bar"><div class="score-fill" style="width: 80%"></div></div>
-                        <div class="score-value">8/10</div>
-                    </div>
-                </div>
-
-                <h4>Crypto Prodigy Status</h4>
-                <div class="analysis-section">
-                    <p>Introduced the entire Trump family to cryptocurrency and serves as co-founder of World Liberty Financial, designated "DeFi Visionary" and "Web3 Ambassador." Owns 4 digital wallets and holds 2.3 billion WLFI tokens (potentially worth $525 million). Donald Trump described him as having "deeper knowledge of Web3 and crypto technology" than anyone in the family.</p>
-                </div>
-
-                <h4>Perfect Access to Intelligence</h4>
-                <div class="analysis-section">
-                    <p>Lives with parents at Trump Tower/Mar-a-Lago under Secret Service protection. As Trump's youngest son living at home, <strong>he would overhear policy discussions and have perfect access to advance knowledge of tariff announcements.</strong> Maintains extremely low public profile with no social media presence.</p>
-                </div>
-
-                <h4>October 2025 Speculation</h4>
-                <div class="analysis-section">
-                    <p><strong>October 11, 2025: Widespread social media speculation directly named Barron as the mysterious trader.</strong> The ENS domain "ereignis.eth" (meaning "event" in German) is circumstantially notable given mother Melania's German/Slovenian background.</p>
-                </div>
-
-                <h4>Limitations</h4>
-                <div class="analysis-section">
-                    <p>Only 19 years old with limited real-world trading experience. Current documented net worth of $150 million may be insufficient for $1.1B position without accessing World Liberty resources or family capital. First major business venture is World Liberty Financial with no documented history of leveraged derivatives trading.</p>
-                </div>
-
-                <p><strong>Conclusion:</strong> Barron presents the most intriguing profile—ultra-high crypto sophistication for his age, perfect proximity to Trump for advance knowledge, and widespread October 2025 speculation linking him to the trade. His complete social media absence makes verification impossible while providing perfect cover. <strong>Primary limitation is age and relatively limited liquid wealth, though family resources could bridge this gap.</strong></p>
-            </div>
-
-            <div class="methodology">
-                <h3>Research Methodology</h3>
-                <p>This investigation employed five parallel research streams analyzing 40+ individuals across four categories:</p>
-                <ul>
-                    <li><strong>Blockchain Analysis:</strong> Examination of wallet transactions, ENS domains, and trading patterns</li>
-                    <li><strong>Financial Disclosures:</strong> Review of net worth data, cryptocurrency holdings, and disclosed assets</li>
-                    <li><strong>Trump Proximity Analysis:</strong> Documentation of family relationships, political donations, administration appointments, and Mar-a-Lago access</li>
-                    <li><strong>Trading Sophistication Assessment:</strong> Evaluation of DeFi experience, derivatives knowledge, and institutional trading infrastructure</li>
-                    <li><strong>Timing Correlation Research:</strong> Analysis of social media activity, public statements, and suspicious activities around October 10, 2025</li>
-                </ul>
-            </div>
-
-            <div class="warning-box">
-                <h3>⚠️ Limitations and Disclaimers</h3>
-                <p><strong>No individual named has been charged with wrongdoing, and insider trading allegations remain unproven.</strong> This analysis identifies candidates based on capability and opportunity, not verified misconduct.</p>
-                <p>Cryptocurrency's pseudonymous nature allows sophisticated traders to obscure their identities. The actual trader could be using intermediaries, shell companies, or nominee accounts. No Congressional investigation has been completed despite Senator Elizabeth Warren's requests, and Republican-controlled Congress has not pursued inquiries.</p>
-            </div>
-
-            <h2>Conclusion</h2>
-            <p>The October 10, 2025 cryptocurrency insider trading incident represents one of the most egregious examples of potential government policy exploitation in financial history. A trader with advance knowledge of Trump's tariff announcement executed a $1.1 billion short position with one-minute precision, generating $160-180 million in profits while 1.66 million retail traders were liquidated and crypto markets lost $560 billion in value.</p>
-
-            <p><strong>Howard Lutnick emerges as the highest-probability candidate</strong>, uniquely combining his role as Commerce Secretary with direct tariff authority, management of Tether's $80 billion reserves, a $2-4 billion net worth, and Wall Street trading expertise.</p>
-
-            <p><strong>The Winklevoss Twins represent the strongest crypto-native candidates</strong>, with Satoshi-era investor holdings matching the blockchain profile, institutional exchange infrastructure, and documented Trump mega-donor status providing potential policy access.</p>
-
-            <p><strong>Barron Trump presents the most intriguing wildcard</strong>, with the highest crypto sophistication in the Trump family, perfect proximity for advance knowledge, and widespread October 2025 speculation linking him to the trades.</p>
-
-            <p>The pattern of suspicious trading around Trump announcements—March 2025 ($6.8M profit on Strategic Bitcoin Reserve), April 2025 (short sellers lost $374M when tariffs paused), October 2025 ($180M profit on China tariffs)—suggests either systematic insider trading or an unprecedented string of statistically impossible coincidences.</p>
-
-            <p><strong>Without completed investigations, subpoena power, or exchange cooperation, definitive attribution remains impossible.</strong> However, this analysis establishes that individuals within Trump's immediate orbit possessed the unique combination of advance policy knowledge, crypto trading sophistication, and financial capability to execute these trades. The one-minute timing gap is not explainable by market analysis, technical indicators, or coincidence—it can only be explained by advance knowledge of government policy.</p>
-
-            <div class="key-findings" style="margin-top: 30px;">
-                <h3>Call to Action</h3>
-                <p>The American public deserves a full investigation with subpoena power to examine trading records, communications, and financial flows around all three suspicious incidents. Until such an investigation occurs, the October 10, 2025 trades will stand as a stark example of how cryptocurrency's regulatory gaps and pseudonymous infrastructure can facilitate the most brazen insider trading in modern financial history.</p>
-            </div>
-        </div>
-
-        <div class="footer">
-            <div class="footer-section">
-                <span class="footer-label">Report Classification:</span> Investigative Analysis - Public Information
-            </div>
-            <div class="footer-section">
-                <span class="footer-label">Research Period:</span> January 2024 - October 2025
-            </div>
-            <div class="footer-section">
-                <span class="footer-label">Data Sources:</span> Blockchain analysis, public financial disclosures, verified news sources, government filings
-            </div>
-            <div class="footer-section">
-                <span class="footer-label">Disclaimer:</span> This report presents analysis based on publicly available information. No allegations of criminal conduct are proven. All individuals are presumed innocent. This analysis identifies capability and opportunity, not guilt.
-            </div>
-            <div class="footer-section" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);">
-                © 2025 Independent Financial Analysis | For educational and research purposes only
-            </div>
-        </div>
+    <div style="position:relative;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.34em;color:var(--blue);text-transform:uppercase;margin-bottom:34px;">
+      Case File &middot; Investigative Financial Analysis
     </div>
+
+    <div style="position:relative;font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:.2em;color:var(--fg2);margin-bottom:18px;">
+      OCT&nbsp;10&nbsp;2025 &nbsp;&mdash;&nbsp; 14:59<span style="animation:blink 1.1s steps(1) infinite;">:</span>00&nbsp;EST
+    </div>
+
+    <h1 style="position:relative;font-weight:900;font-size:clamp(68px,15vw,190px);line-height:.9;letter-spacing:-.03em;margin:0;background:linear-gradient(180deg,#ffffff,#8fb8dd);-webkit-background-clip:text;background-clip:text;color:transparent;">
+      ONE<br>MINUTE.
+    </h1>
+
+    <p style="position:relative;max-width:600px;margin:34px auto 0;font-size:clamp(17px,2.3vw,21px);line-height:1.6;color:var(--fg2);font-weight:300;">
+      That's how long <span style="color:var(--fg);font-weight:400;">before</span> President Trump announced 100% tariffs on China that an anonymous trader placed the final piece of a <span style="color:var(--blue);font-weight:700;">$1.1&nbsp;billion</span> short.
+    </p>
+    <p style="position:relative;max-width:560px;margin:20px auto 0;font-size:15px;line-height:1.6;color:var(--fg3);">
+      Hours later they were up <span style="color:var(--fg);">$160&ndash;180&nbsp;million</span>. The odds of that timing by chance are, statistically, effectively zero.
+    </p>
+
+    <div style="position:relative;margin-top:64px;display:flex;flex-direction:column;align-items:center;gap:10px;">
+      <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.28em;color:var(--fg3);text-transform:uppercase;">Follow the trade</span>
+      <svg width="20" height="26" viewBox="0 0 20 26" fill="none" style="animation:cueBounce 1.8s var(--ease) infinite;"><path d="M10 1v22M3 16l7 7 7-7" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
+
+  <!-- ============ SETUP ============ -->
+  <section style="max-width:940px;margin:0 auto;padding:100px 24px 40px;">
+    <div data-reveal>
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.26em;color:var(--blue);text-transform:uppercase;margin-bottom:18px;">01 &mdash; The Setup</div>
+      <p style="font-size:clamp(22px,3.4vw,34px);line-height:1.42;font-weight:300;letter-spacing:-.01em;color:var(--fg);">
+        An anonymous trader &mdash; later confirmed to be a <span style="font-weight:700;">Satoshi-era Bitcoin investor</span> who accumulated 86,000&nbsp;BTC in 2011 &mdash; opened a $1.1&nbsp;billion short across multiple crypto platforms. The execution was <span style="color:var(--blue);font-weight:700;">institutional-grade</span>: professional risk management, perfect discretion, impossible timing.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ TIMELINE CENTERPIECE ============ -->
+  <section style="max-width:1040px;margin:0 auto;padding:70px 24px 90px;">
+    <div data-reveal style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.26em;color:var(--blue);text-transform:uppercase;margin-bottom:8px;">02 &mdash; The Sixty Seconds</div>
+    <h2 data-reveal style="transition-delay:.05s;font-weight:900;font-size:clamp(30px,5vw,50px);letter-spacing:-.02em;line-height:1.05;margin-bottom:48px;">The gap that can't be explained.</h2>
+
+    <div data-reveal style="position:relative;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--ink));border-radius:20px;padding:44px 40px;overflow:hidden;">
+      <div style="position:absolute;inset:0;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 100%;opacity:.35;pointer-events:none;"></div>
+
+      <!-- rail -->
+      <div style="position:relative;display:flex;flex-direction:column;gap:0;">
+
+        <div style="display:flex;gap:22px;align-items:flex-start;">
+          <div style="display:flex;flex-direction:column;align-items:center;flex:none;padding-top:4px;">
+            <div style="width:14px;height:14px;border-radius:50%;background:var(--blue);box-shadow:0 0 18px var(--glow);"></div>
+            <div style="width:2px;flex:1;min-height:64px;background:linear-gradient(180deg,var(--blue),var(--line2));"></div>
+          </div>
+          <div style="padding-bottom:26px;">
+            <div style="font-family:'Geist Mono',monospace;font-size:13px;color:var(--blue);letter-spacing:.06em;">14:59:00&nbsp;EST</div>
+            <div style="font-size:19px;font-weight:700;margin-top:4px;">The final short is placed</div>
+            <div style="font-size:14px;color:var(--fg2);margin-top:4px;max-width:560px;line-height:1.55;">The last tranche of a $1.1&nbsp;billion position lands across multiple exchanges. Markets are calm. Nothing has been announced.</div>
+          </div>
+        </div>
+
+        <!-- THE GAP -->
+        <div style="display:flex;gap:22px;align-items:stretch;">
+          <div style="display:flex;flex-direction:column;align-items:center;flex:none;">
+            <div style="width:2px;flex:1;background:repeating-linear-gradient(180deg,var(--amber) 0 6px,transparent 6px 12px);"></div>
+          </div>
+          <div style="flex:1;margin:2px 0 2px;border:1px dashed var(--amber);background:rgba(245,185,66,.06);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:16px;">
+            <div style="font-family:'Geist Mono',monospace;font-weight:600;font-size:clamp(26px,5vw,40px);color:var(--amber);line-height:1;letter-spacing:-.02em;">60s</div>
+            <div style="font-size:13.5px;color:var(--fg2);line-height:1.5;">The entire window between the bet and the news. <span style="color:var(--amber);font-weight:700;">No chart pattern, no indicator, no analysis produces this.</span> It can only be explained by advance knowledge.</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:22px;align-items:flex-start;">
+          <div style="display:flex;flex-direction:column;align-items:center;flex:none;padding-top:4px;">
+            <div style="width:2px;height:26px;background:linear-gradient(180deg,var(--line2),var(--red));"></div>
+            <div style="width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 18px rgba(255,90,90,.5);"></div>
+            <div style="width:2px;flex:1;min-height:64px;background:linear-gradient(180deg,var(--red),var(--line2));"></div>
+          </div>
+          <div style="padding:22px 0 26px;">
+            <div style="font-family:'Geist Mono',monospace;font-size:13px;color:var(--red);letter-spacing:.06em;">15:00:00&nbsp;EST</div>
+            <div style="font-size:19px;font-weight:700;margin-top:4px;">Trump announces 100% tariffs on China</div>
+            <div style="font-size:14px;color:var(--fg2);margin-top:4px;max-width:560px;line-height:1.55;">The post hits. Crypto markets begin a violent repricing within seconds.</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:22px;align-items:flex-start;">
+          <div style="display:flex;flex-direction:column;align-items:center;flex:none;padding-top:4px;">
+            <div style="width:14px;height:14px;border-radius:50%;background:var(--fg);box-shadow:0 0 14px rgba(255,255,255,.3);"></div>
+          </div>
+          <div>
+            <div style="font-family:'Geist Mono',monospace;font-size:13px;color:var(--fg2);letter-spacing:.06em;">HOURS LATER</div>
+            <div style="font-size:19px;font-weight:700;margin-top:4px;">$160&ndash;180 million, realized</div>
+            <div style="font-size:14px;color:var(--fg2);margin-top:4px;max-width:560px;line-height:1.55;">The short is closed into the crash. 1.66&nbsp;million retail traders are liquidated in the wreckage.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARNAGE COUNTERS ============ -->
+  <section style="max-width:1040px;margin:0 auto;padding:60px 24px 90px;">
+    <div data-reveal style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.26em;color:var(--red);text-transform:uppercase;margin-bottom:8px;">03 &mdash; The Fallout</div>
+    <h2 data-reveal style="transition-delay:.05s;font-weight:900;font-size:clamp(30px,5vw,50px);letter-spacing:-.02em;line-height:1.05;margin-bottom:40px;">One trader won. Millions lost.</h2>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
+      <div data-reveal style="border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:30px 26px;">
+        <div style="font-family:'Geist Mono',monospace;font-weight:600;font-size:clamp(38px,6vw,54px);letter-spacing:-.02em;color:var(--blue);line-height:1;"><span data-count-to="180" data-count-prefix="$" data-count-suffix="M">$0M</span></div>
+        <div style="font-size:13.5px;color:var(--fg2);margin-top:12px;line-height:1.5;">Profit captured in hours, from a single short position.</div>
+      </div>
+      <div data-reveal style="transition-delay:.08s;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:30px 26px;">
+        <div style="font-family:'Geist Mono',monospace;font-weight:600;font-size:clamp(38px,6vw,54px);letter-spacing:-.02em;color:var(--red);line-height:1;"><span data-count-to="1.66" data-count-decimals="2" data-count-suffix="M">0M</span></div>
+        <div style="font-size:13.5px;color:var(--fg2);margin-top:12px;line-height:1.5;">Retail traders liquidated in the cascade.</div>
+      </div>
+      <div data-reveal style="transition-delay:.16s;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:30px 26px;">
+        <div style="font-family:'Geist Mono',monospace;font-weight:600;font-size:clamp(38px,6vw,54px);letter-spacing:-.02em;color:var(--red);line-height:1;"><span data-count-to="560" data-count-prefix="$" data-count-suffix="B">$0B</span></div>
+        <div style="font-size:13.5px;color:var(--fg2);margin-top:12px;line-height:1.5;">Erased from crypto market value.</div>
+      </div>
+      <div data-reveal style="transition-delay:.24s;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:30px 26px;">
+        <div style="font-family:'Geist Mono',monospace;font-weight:600;font-size:clamp(38px,6vw,54px);letter-spacing:-.02em;color:var(--fg);line-height:1;"><span data-count-to="86000" data-count-suffix="">0</span></div>
+        <div style="font-size:13.5px;color:var(--fg2);margin-top:12px;line-height:1.5;">BTC accumulated in 2011 &mdash; the trader's Satoshi-era signature.</div>
+      </div>
+    </div>
+
+    <!-- blockchain evidence chip -->
+    <div data-reveal style="margin-top:22px;border:1px solid var(--line);background:var(--panel2);border-radius:16px;padding:22px 26px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;">
+      <div style="width:38px;height:38px;flex:none;border-radius:10px;background:rgba(46,157,241,.12);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4.5v9L12 22 4 15.5v-9L12 2z" stroke="var(--blue)" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 7l4 2.2v4.6L12 16l-4-2.2V9.2L12 7z" stroke="var(--blue)" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </div>
+      <div style="flex:1;min-width:220px;">
+        <div style="font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:var(--fg3);text-transform:uppercase;margin-bottom:5px;">Traced wallet</div>
+        <div style="font-family:'Geist Mono',monospace;font-size:13px;color:var(--fg);word-break:break-all;">0xb317D2BC2D3d2Df5Fa441B5bAE0AB9d8b07283ae</div>
+      </div>
+      <div style="font-size:13px;color:var(--fg2);max-width:280px;line-height:1.5;">Linked on-chain to a Satoshi-era investor. The third such suspiciously-timed trade around a Trump policy move in 2025.</div>
+    </div>
+  </section>
+
+  <!-- ============ SUSPECTS ============ -->
+  <section style="max-width:1040px;margin:0 auto;padding:60px 24px 40px;">
+    <div data-reveal style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.26em;color:var(--blue);text-transform:uppercase;margin-bottom:8px;">04 &mdash; The Field</div>
+    <h2 data-reveal style="transition-delay:.05s;font-weight:900;font-size:clamp(30px,5vw,50px);letter-spacing:-.02em;line-height:1.05;margin-bottom:14px;">Ten people who could have.</h2>
+    <p data-reveal style="transition-delay:.1s;font-size:15px;color:var(--fg2);max-width:620px;line-height:1.6;margin-bottom:36px;">
+      Ranked by a composite of crypto expertise, proximity to Trump, wealth, and trading sophistication. <span style="color:var(--blue);">Select the top three</span> to open the full dossier. None has been charged.
+    </p>
+
+    <div id="suspects-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </section>
+
+  <!-- ============ PATTERN ============ -->
+  <section style="max-width:1040px;margin:0 auto;padding:80px 24px 40px;">
+    <div data-reveal style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.26em;color:var(--amber);text-transform:uppercase;margin-bottom:8px;">05 &mdash; The Pattern</div>
+    <h2 data-reveal style="transition-delay:.05s;font-weight:900;font-size:clamp(30px,5vw,50px);letter-spacing:-.02em;line-height:1.05;margin-bottom:14px;">This wasn't the first time.</h2>
+    <p data-reveal style="transition-delay:.1s;font-size:15px;color:var(--fg2);max-width:600px;line-height:1.6;margin-bottom:36px;">Three suspiciously-timed episodes clustered around Trump policy announcements in 2025.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+      <div data-reveal style="border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:26px;">
+        <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--fg3);text-transform:uppercase;">Mar 2025</div>
+        <div style="font-size:16px;font-weight:700;margin:8px 0 10px;">Strategic Bitcoin Reserve</div>
+        <div style="font-family:'Geist Mono',monospace;font-size:22px;font-weight:600;color:var(--blue);">+$6.8M</div>
+        <div style="font-size:13px;color:var(--fg2);margin-top:8px;line-height:1.5;">Well-timed profit ahead of the reserve announcement.</div>
+      </div>
+      <div data-reveal style="transition-delay:.08s;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:26px;">
+        <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--fg3);text-transform:uppercase;">Apr 2025</div>
+        <div style="font-size:16px;font-weight:700;margin:8px 0 10px;">Tariffs paused</div>
+        <div style="font-family:'Geist Mono',monospace;font-size:22px;font-weight:600;color:var(--red);">&ndash;$374M</div>
+        <div style="font-size:13px;color:var(--fg2);margin-top:8px;line-height:1.5;">Short sellers wiped out when the pause surprised the market.</div>
+      </div>
+      <div data-reveal style="transition-delay:.16s;border:1px solid var(--red);background:linear-gradient(180deg,rgba(255,90,90,.08),var(--panel));border-radius:16px;padding:26px;box-shadow:0 0 40px -18px rgba(255,90,90,.6);">
+        <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--red);text-transform:uppercase;">Oct 2025 &middot; This case</div>
+        <div style="font-size:16px;font-weight:700;margin:8px 0 10px;">China tariffs</div>
+        <div style="font-family:'Geist Mono',monospace;font-size:22px;font-weight:600;color:var(--blue);">+$180M</div>
+        <div style="font-size:13px;color:var(--fg2);margin-top:8px;line-height:1.5;">The one-minute short. The largest of the three.</div>
+      </div>
+    </div>
+    <p data-reveal style="font-size:15px;color:var(--fg2);max-width:640px;line-height:1.6;margin-top:26px;">Either systematic insider trading &mdash; or an unprecedented string of statistically impossible coincidences.</p>
+  </section>
+
+  <!-- ============ METHODOLOGY ============ -->
+  <section style="max-width:1040px;margin:0 auto;padding:80px 24px 40px;">
+    <div data-reveal style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.26em;color:var(--fg3);text-transform:uppercase;margin-bottom:8px;">06 &mdash; How this was built</div>
+    <h2 data-reveal style="transition-delay:.05s;font-weight:900;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em;line-height:1.1;margin-bottom:14px;">Five research streams, 40+ individuals.</h2>
+    <div data-reveal style="transition-delay:.1s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:24px;">
+      <div style="background:var(--panel);padding:22px;"><div style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--blue);margin-bottom:8px;">01</div><div style="font-weight:700;font-size:15px;margin-bottom:6px;">Blockchain analysis</div><div style="font-size:13px;color:var(--fg2);line-height:1.5;">Wallet transactions, ENS domains, and trading patterns.</div></div>
+      <div style="background:var(--panel);padding:22px;"><div style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--blue);margin-bottom:8px;">02</div><div style="font-weight:700;font-size:15px;margin-bottom:6px;">Financial disclosures</div><div style="font-size:13px;color:var(--fg2);line-height:1.5;">Net worth, crypto holdings, and disclosed assets.</div></div>
+      <div style="background:var(--panel);padding:22px;"><div style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--blue);margin-bottom:8px;">03</div><div style="font-weight:700;font-size:15px;margin-bottom:6px;">Proximity analysis</div><div style="font-size:13px;color:var(--fg2);line-height:1.5;">Family ties, donations, appointments, Mar-a-Lago access.</div></div>
+      <div style="background:var(--panel);padding:22px;"><div style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--blue);margin-bottom:8px;">04</div><div style="font-weight:700;font-size:15px;margin-bottom:6px;">Trading sophistication</div><div style="font-size:13px;color:var(--fg2);line-height:1.5;">DeFi experience, derivatives, institutional infrastructure.</div></div>
+      <div style="background:var(--panel);padding:22px;"><div style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--blue);margin-bottom:8px;">05</div><div style="font-weight:700;font-size:15px;margin-bottom:6px;">Timing correlation</div><div style="font-size:13px;color:var(--fg2);line-height:1.5;">Social activity and statements around October 10.</div></div>
+    </div>
+  </section>
+
+  <!-- ============ CLOSE ============ -->
+  <section style="max-width:840px;margin:0 auto;padding:90px 24px 40px;text-align:center;">
+    <div data-reveal>
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.26em;color:var(--blue);text-transform:uppercase;margin-bottom:20px;">The unanswered question</div>
+      <p style="font-size:clamp(22px,3.6vw,34px);line-height:1.4;font-weight:300;letter-spacing:-.01em;">Someone with advance knowledge of a government policy turned it into <span style="font-weight:700;color:var(--blue);">$180 million</span> in a single afternoon. Without subpoena power or exchange cooperation, <span style="font-weight:700;">definitive attribution remains impossible</span> &mdash; but the capability and opportunity sat squarely inside Trump's orbit.</p>
+    </div>
+    <div data-reveal style="transition-delay:.1s;margin-top:40px;border:1px dashed var(--line2);border-radius:16px;padding:26px 28px;background:var(--panel);text-align:left;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber);"></span><span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);">Read this before you conclude anything</span></div>
+      <p style="font-size:14px;color:var(--fg2);line-height:1.65;">No individual named has been charged with wrongdoing, and insider trading allegations remain unproven. This is an analysis of <span style="color:var(--fg);">capability and opportunity, not verified misconduct</span>. Cryptocurrency's pseudonymous nature means the true trader could be using intermediaries or nominee accounts. Everyone named is presumed innocent.</p>
+    </div>
+    <div style="margin-top:36px;font-family:'Geist Mono',monospace;font-size:11px;color:var(--fg3);line-height:1.9;letter-spacing:.04em;">
+      INVESTIGATIVE ANALYSIS &middot; PUBLIC INFORMATION<br>RESEARCH PERIOD JAN 2024 &ndash; OCT 2025<br>FOR EDUCATIONAL AND RESEARCH PURPOSES ONLY
+    </div>
+  </section>
+
+  <!-- ============ SUSPECT DOSSIER OVERLAY ============ -->
+  <div id="dossier-overlay" style="display:none;position:fixed;inset:0;z-index:80;background:rgba(4,5,8,.72);backdrop-filter:blur(6px);justify-content:center;align-items:flex-start;overflow-y:auto;padding:56px 20px;">
+    <div id="dossier-card" style="width:100%;max-width:720px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:20px;overflow:hidden;box-shadow:0 40px 120px -30px rgba(0,0,0,.8);">
+      <div style="position:relative;padding:34px 34px 26px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse 70% 120% at 15% 0%,rgba(46,157,241,.14),transparent 60%);">
+        <button id="dossier-close" aria-label="Close dossier" style="position:absolute;top:20px;right:20px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--fg2);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;">&#10005;</button>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+          <span id="dossier-rank" style="font-family:'Geist Mono',monospace;font-weight:600;font-size:15px;color:var(--blue);border:1px solid var(--line2);border-radius:8px;padding:4px 10px;"></span>
+          <span id="dossier-confidence" style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);"></span>
+        </div>
+        <div id="dossier-name" style="font-size:clamp(26px,4vw,34px);font-weight:900;letter-spacing:-.02em;line-height:1.05;"></div>
+        <div id="dossier-role" style="font-size:14px;color:var(--fg2);margin-top:6px;"></div>
+      </div>
+
+      <div id="dossier-metrics" style="padding:26px 34px 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;"></div>
+
+      <div id="dossier-detail" style="padding:20px 34px 36px;"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- suspect data ----------
+  var suspects = [
+    {
+      rank: 1, name: "Howard Lutnick", role: "Commerce Secretary", score: 9.5,
+      tag: "Direct tariff authority plus management of Tether's $80B reserves.",
+      metrics: [["Crypto expertise", 10], ["Trump proximity", 10], ["Wealth level", 10], ["Trading sophistication", 10]],
+      detail: [
+        { h: "Cryptocurrency expertise", p: "Manages Tether's $80 billion in U.S. Treasury reserves through Cantor Fitzgerald and owns roughly 5% of Tether (about $600 million). Launched a $2 billion Bitcoin lending business in July 2024." },
+        { h: "Administration role", p: "As Commerce Secretary he leads Trump's tariff and trade agenda with direct responsibility for implementing policy. He would have known the exact timing of the October 10 announcement days or weeks in advance." },
+        { h: "Financial capability", p: "Net worth of $2–4 billion with a 60% stake in Cantor Fitzgerald. More than sufficient capital to execute $1.1 billion leveraged positions." },
+        { h: "Red flags", p: "Already under Treasury investigation over Tether-related sanctions issues. Senator Elizabeth Warren raised ethics concerns about his Tether ties, and there is no evidence of divestment." }
+      ]
+    },
+    {
+      rank: 2, name: "Cameron & Tyler Winklevoss", role: "Bitcoin Billionaires · Gemini Founders", score: 9.0,
+      tag: "Satoshi-era holdings that match the traced wallet profile.",
+      metrics: [["Crypto expertise", 10], ["Trump proximity", 8], ["Wealth level", 10], ["Trading sophistication", 10]],
+      detail: [
+        { h: "Satoshi-era profile", p: "Purchased roughly 70,000 BTC in 2013 (about 1% of all supply), now worth $7 billion+. This matches the blockchain evidence of an early investor holding 86,000 BTC accumulated in 2011." },
+        { h: "Trump mega-donor status", p: "Each donated $1 million+ in Bitcoin to the 2024 campaign, plus $21 million to a PAC and $3.5 million to MAGA Inc. Spoke at the RNC and attended exclusive fundraisers." },
+        { h: "Institutional infrastructure", p: "Operate Gemini, a major exchange with institutional-grade derivatives trading — the capability to execute large trades discreetly with full market visibility." }
+      ]
+    },
+    {
+      rank: 3, name: "Barron Trump", role: "Trump's Youngest Son · “DeFi Visionary”", score: 8.5,
+      tag: "Perfect proximity for advance knowledge; named in October 11 speculation.",
+      metrics: [["Crypto expertise", 9], ["Trump proximity", 10], ["Wealth level", 7], ["Trading sophistication", 8]],
+      detail: [
+        { h: "Crypto prodigy", p: "Co-founder and designated “DeFi Visionary” of World Liberty Financial, holding 2.3 billion WLFI tokens (potentially $525 million). Trump described him as having deeper Web3 knowledge than anyone in the family." },
+        { h: "Perfect access to intelligence", p: "Lives with his parents at Trump Tower and Mar-a-Lago — positioned to overhear policy discussions and gain advance knowledge of tariff announcements. Maintains no public social media presence." },
+        { h: "October 2025 speculation", p: "On October 11, widespread social media speculation directly named Barron as the mystery trader. The ENS domain “ereignis.eth” (“event” in German) was noted given his mother's background." },
+        { h: "Limitations", p: "Only 19 years old with limited trading history. A documented $150 million net worth may be insufficient for a $1.1B position without tapping World Liberty or family capital." }
+      ]
+    },
+    { rank: 4, name: "Eric Trump", role: "American Bitcoin Co-Founder", score: 8.0, tag: "Co-founder of American Bitcoin with direct family access.", metrics: [["Crypto expertise", 8], ["Trump proximity", 10], ["Wealth level", 7], ["Trading sophistication", 7]], detail: null },
+    { rank: 5, name: "Jesse Powell", role: "Kraken Co-Founder", score: 7.5, tag: "Exchange operator with elite execution capability.", metrics: [["Crypto expertise", 10], ["Trump proximity", 5], ["Wealth level", 8], ["Trading sophistication", 10]], detail: null },
+    { rank: 6, name: "Tim Draper", role: "Early Bitcoin Investor", score: 7.0, tag: "Long-time Bitcoin whale with deep market reach.", metrics: [["Crypto expertise", 9], ["Trump proximity", 5], ["Wealth level", 9], ["Trading sophistication", 8]], detail: null },
+    { rank: 7, name: "Donald Trump Jr.", role: "World Liberty Co-Founder", score: 6.5, tag: "Co-founder of World Liberty Financial; inner-circle access.", metrics: [["Crypto expertise", 7], ["Trump proximity", 10], ["Wealth level", 6], ["Trading sophistication", 6]], detail: null },
+    { rank: 8, name: "Scott Bessent", role: "Treasury Secretary", score: 6.0, tag: "Treasury Secretary with high-level policy access.", metrics: [["Crypto expertise", 6], ["Trump proximity", 9], ["Wealth level", 8], ["Trading sophistication", 9]], detail: null },
+    { rank: 9, name: "Elon Musk", role: "Trump Advisor", score: 5.5, tag: "Advisor with vast capital and market influence.", metrics: [["Crypto expertise", 6], ["Trump proximity", 8], ["Wealth level", 10], ["Trading sophistication", 6]], detail: null },
+    { rank: 10, name: "Peter Thiel / Thiel Network", role: "JD Vance Mentor", score: 5.0, tag: "Networked investor with reach into the administration.", metrics: [["Crypto expertise", 7], ["Trump proximity", 6], ["Wealth level", 9], ["Trading sophistication", 8]], detail: null }
+  ];
+
+  function barGradient(score) {
+    if (score >= 8.5) return "linear-gradient(90deg,#1b6fbf,#2e9df1)";
+    if (score >= 6.5) return "linear-gradient(90deg,#2a5364,#6fc5da)";
+    return "linear-gradient(90deg,#3a4152,#7a869c)";
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // ---------- render suspects list ----------
+  var listEl = document.getElementById("suspects-list");
+  var rowsHtml = suspects.map(function (s) {
+    var hasDetail = !!s.detail;
+    var rankColor = s.rank <= 3 ? "var(--blue)" : "var(--fg3)";
+    var scoreColor = s.rank <= 3 ? "var(--blue)" : "var(--fg2)";
+    var borderColor = s.rank <= 3 ? "var(--line2)" : "var(--line)";
+    var bgColor = s.rank <= 3 ? "var(--panel2)" : "var(--panel)";
+    var pct = (s.score * 10) + "%";
+    var chevron = hasDetail
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex:none;color:var(--blue);"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      : "";
+    return (
+      '<div class="suspect-row' + (hasDetail ? " has-detail" : "") + '" data-reveal data-rank="' + s.rank + '" ' +
+      'style="border:1px solid ' + borderColor + ';background:' + bgColor + ';border-radius:14px;padding:20px 22px;display:flex;align-items:center;gap:20px;transition:opacity .6s var(--ease),transform .6s var(--ease),border-color .2s,background .2s;">' +
+        '<div style="font-family:\'Geist Mono\',monospace;font-weight:600;font-size:20px;color:' + rankColor + ';min-width:34px;text-align:center;">' + s.rank + '</div>' +
+        '<div class="suspect-main" style="flex:1;min-width:0;">' +
+          '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+            '<span style="font-size:17px;font-weight:700;color:var(--fg);">' + escapeHtml(s.name) + '</span>' +
+            '<span style="font-family:\'Geist Mono\',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:' + rankColor + ';border:1px solid ' + borderColor + ';border-radius:999px;padding:2px 9px;">' + escapeHtml(s.role) + '</span>' +
+          '</div>' +
+          '<div style="font-size:13px;color:var(--fg2);margin-top:5px;line-height:1.4;">' + escapeHtml(s.tag) + '</div>' +
+        '</div>' +
+        '<div class="suspect-score-wrap" style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none;width:130px;">' +
+          '<div style="display:flex;align-items:baseline;gap:4px;"><span style="font-family:\'Geist Mono\',monospace;font-weight:600;font-size:19px;color:' + scoreColor + ';">' + s.score.toFixed(1) + '</span><span style="font-family:\'Geist Mono\',monospace;font-size:12px;color:var(--fg3);">/10</span></div>' +
+          '<div style="width:100%;height:5px;background:var(--line);border-radius:99px;overflow:hidden;"><div style="height:100%;width:' + pct + ';background:' + barGradient(s.score) + ';border-radius:99px;"></div></div>' +
+        '</div>' +
+        chevron +
+      '</div>'
+    );
+  }).join("");
+  listEl.innerHTML = rowsHtml;
+
+  // ---------- dossier overlay ----------
+  var overlay = document.getElementById("dossier-overlay");
+  var card = document.getElementById("dossier-card");
+  var closeBtn = document.getElementById("dossier-close");
+
+  function openDossier(rank) {
+    var s = suspects.filter(function (x) { return x.rank === rank; })[0];
+    if (!s || !s.detail) return;
+
+    document.getElementById("dossier-rank").textContent = "RANK " + s.rank;
+    document.getElementById("dossier-confidence").textContent = "Confidence " + s.score.toFixed(1) + "/10";
+    document.getElementById("dossier-name").textContent = s.name;
+    document.getElementById("dossier-role").textContent = s.role;
+
+    var metricsHtml = s.metrics.map(function (m) {
+      var label = m[0], value = m[1];
+      var pct = (value * 10) + "%";
+      return (
+        '<div>' +
+          '<div style="font-family:\'Geist Mono\',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin-bottom:7px;">' + escapeHtml(label) + '</div>' +
+          '<div style="display:flex;align-items:center;gap:8px;"><div style="flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden;"><div style="height:100%;width:' + pct + ';background:linear-gradient(90deg,var(--blueDeep),var(--blue));border-radius:99px;"></div></div><span style="font-family:\'Geist Mono\',monospace;font-size:12px;color:var(--fg);">' + value + '/10</span></div>' +
+        '</div>'
+      );
+    }).join("");
+    document.getElementById("dossier-metrics").innerHTML = metricsHtml;
+
+    var detailHtml = s.detail.map(function (d) {
+      return (
+        '<div style="margin-top:20px;">' +
+          '<div style="font-size:14px;font-weight:700;color:var(--fg);margin-bottom:7px;display:flex;align-items:center;gap:8px;"><span style="width:5px;height:5px;border-radius:50%;background:var(--blue);"></span>' + escapeHtml(d.h) + '</div>' +
+          '<div style="font-size:14px;color:var(--fg2);line-height:1.65;padding-left:13px;">' + escapeHtml(d.p) + '</div>' +
+        '</div>'
+      );
+    }).join("");
+    document.getElementById("dossier-detail").innerHTML = detailHtml;
+
+    overlay.style.display = "flex";
+  }
+
+  function closeDossier() {
+    overlay.style.display = "none";
+  }
+
+  listEl.addEventListener("click", function (e) {
+    var row = e.target.closest(".has-detail");
+    if (!row) return;
+    openDossier(parseInt(row.getAttribute("data-rank"), 10));
+  });
+
+  overlay.addEventListener("click", closeDossier);
+  card.addEventListener("click", function (e) { e.stopPropagation(); });
+  closeBtn.addEventListener("click", closeDossier);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && overlay.style.display === "flex") closeDossier();
+  });
+
+  // ---------- keep progress bar under the (possibly wrapping) ribbon ----------
+  var ribbon = document.getElementById("disclaimer-ribbon");
+  var progressWrapper = document.getElementById("progress-wrapper");
+  function positionProgressWrapper() {
+    progressWrapper.style.top = ribbon.offsetHeight + "px";
+  }
+  positionProgressWrapper();
+  window.addEventListener("resize", positionProgressWrapper);
+
+  // ---------- scroll progress ----------
+  var progress = document.getElementById("scroll-progress");
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? Math.min(1, window.scrollY / h) : 0;
+    progress.style.width = (p * 100) + "%";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // ---------- reveal on scroll ----------
+  var reveals = document.querySelectorAll("[data-reveal]");
+  var ro = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        en.target.classList.add("is-revealed");
+        ro.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  reveals.forEach(function (el) { ro.observe(el); });
+  setTimeout(function () {
+    reveals.forEach(function (el) { el.classList.add("is-revealed"); });
+  }, 3500);
+
+  // ---------- animated counters ----------
+  function runCount(el) {
+    var to = parseFloat(el.getAttribute("data-count-to"));
+    var dec = parseInt(el.getAttribute("data-count-decimals") || "0", 10);
+    var pre = el.getAttribute("data-count-prefix") || "";
+    var suf = el.getAttribute("data-count-suffix") || "";
+    var dur = 1500, start = performance.now();
+    function fmt(n) {
+      if (dec > 0) return n.toFixed(dec);
+      return Math.round(n).toLocaleString("en-US");
+    }
+    function tick(now) {
+      var t = Math.min(1, (now - start) / dur);
+      var e = 1 - Math.pow(1 - t, 3);
+      el.textContent = pre + fmt(to * e) + suf;
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = pre + fmt(to) + suf;
+    }
+    requestAnimationFrame(tick);
+  }
+  var counters = document.querySelectorAll("[data-count-to]");
+  var co = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { runCount(en.target); co.unobserve(en.target); }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(function (el) { co.observe(el); });
+})();
+</script>
 </body>
 </html>
